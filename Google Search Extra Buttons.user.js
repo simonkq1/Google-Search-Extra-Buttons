@@ -1,9 +1,10 @@
 // ==UserScript==
 // @name         Google Search Extra Buttons
+// @name:zh-TW   Google 搜尋額外按鈕
 // @name:ru      GoogleSearchExtraButtons
 // @namespace    simonkq1.github.com
 // @author       simonkq1
-// @version      49.2026.12.18
+// @version      50.2026.12.18
 // @downloadURL  https://raw.githubusercontent.com/simonkq1/Google-Search-Extra-Buttons/master/Google%20Search%20Extra%20Buttons.user.js
 // @updateURL    https://raw.githubusercontent.com/simonkq1/Google-Search-Extra-Buttons/master/Google%20Search%20Extra%20Buttons.user.js
 // @description  Search by date, file type or site, with extra controls for Google Images.

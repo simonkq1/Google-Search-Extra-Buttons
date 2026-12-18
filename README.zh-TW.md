@@ -2,7 +2,7 @@
 
 [English](README.md) | **繁體中文**
 
-![版本 49.2026.12.18](https://img.shields.io/badge/version-49.2026.12.18-09675d)
+![版本 50.2026.12.18](https://img.shields.io/badge/version-50.2026.12.18-09675d)
 ![Tampermonkey](https://img.shields.io/badge/userscript-Tampermonkey-333333)
 ![Chrome 與 Firefox](https://img.shields.io/badge/browsers-Chrome%20%7C%20Firefox-2864b4)
 
