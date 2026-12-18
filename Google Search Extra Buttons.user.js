@@ -1,8 +1,11 @@
 // ==UserScript==
 // @name         Google Search Extra Buttons
 // @name:ru      GoogleSearchExtraButtons
-// @namespace    spmbt.github.com
-// @version      48.2026.12.18
+// @namespace    simonkq1.github.com
+// @author       simonkq1
+// @version      49.2026.12.18
+// @downloadURL  https://raw.githubusercontent.com/simonkq1/Google-Search-Extra-Buttons/master/Google%20Search%20Extra%20Buttons.user.js
+// @updateURL    https://raw.githubusercontent.com/simonkq1/Google-Search-Extra-Buttons/master/Google%20Search%20Extra%20Buttons.user.js
 // @description  Search by date, file type or site, with extra controls for Google Images.
 // @description:zh-TW 在 Google 搜尋框下方加入時間、檔案類型、網站及圖片篩選工具。
 // @description:ru Кнопки поиска за период, по сайту и типу файлов в Google.
