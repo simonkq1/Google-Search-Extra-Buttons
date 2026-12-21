@@ -2,7 +2,7 @@
 
 **English** | [繁體中文](README.zh-TW.md)
 
-![Version 51.2026.12.21](https://img.shields.io/badge/version-51.2026.12.21-09675d)
+![Version](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsimonkq1%2FGoogle-Search-Extra-Buttons%2Fmaster%2FGoogle%2520Search%2520Extra%2520Buttons.user.js&search=%2F%2F%5Cs*%40version%5Cs%2B%28%5CS%2B%29&replace=%241&label=version&color=09675d)
 ![Tampermonkey](https://img.shields.io/badge/userscript-Tampermonkey-333333)
 ![Chrome and Firefox](https://img.shields.io/badge/browsers-Chrome%20%7C%20Firefox-2864b4)
 
