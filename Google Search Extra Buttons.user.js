@@ -4,7 +4,7 @@
 // @name:ru      GoogleSearchExtraButtons
 // @namespace    simonkq1.github.com
 // @author       simonkq1
-// @version      51.2026.12.21
+// @version      52.2026.12.21
 // @downloadURL  https://raw.githubusercontent.com/simonkq1/Google-Search-Extra-Buttons/master/Google%20Search%20Extra%20Buttons.user.js
 // @updateURL    https://raw.githubusercontent.com/simonkq1/Google-Search-Extra-Buttons/master/Google%20Search%20Extra%20Buttons.user.js
 // @description  Search by date, file type or site, with extra controls for Google Images.
@@ -398,8 +398,10 @@
                 types.slice(0,10).forEach(add);
                 if (types.length > 10) {
                     const more = button(menu,t.more,null,() => {
-                        more.remove();
                         types.slice(10).forEach(add);
+                        // Keep focus inside the menu so removing the button won't trigger dismissal.
+                        more.nextElementSibling.focus({preventScroll:true});
+                        more.remove();
                         positionMenu();
                     },'wide');
                 }
