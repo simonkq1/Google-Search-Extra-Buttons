@@ -4,7 +4,7 @@
 // @name:ru      GoogleSearchExtraButtons
 // @namespace    simonkq1.github.com
 // @author       simonkq1
-// @version      50.2026.12.18
+// @version      51.2026.12.21
 // @downloadURL  https://raw.githubusercontent.com/simonkq1/Google-Search-Extra-Buttons/master/Google%20Search%20Extra%20Buttons.user.js
 // @updateURL    https://raw.githubusercontent.com/simonkq1/Google-Search-Extra-Buttons/master/Google%20Search%20Extra%20Buttons.user.js
 // @description  Search by date, file type or site, with extra controls for Google Images.
@@ -32,19 +32,40 @@
     const pictures = 'SVG JPG GIF PNG BMP WEBP ICO RAW'.split(' ');
     const defaults = () => ({
         lang: 'auto', sites: ['reddit.com', 'x.com', 'github.com'],
-        lastHoursLess: true, whiteMintOval: true, showFile: true, dwmyh: [1, 1, 1, 1, 1],
+        lastHoursLess: true, buttonColor: 'mint', showFile: true, dwmyh: [1, 1, 1, 1, 1],
     });
     const languages = { auto: 'Auto', 'zh-TW': '繁體中文', en: 'English', ru: 'Русский',
         fr: 'Français', de: 'Deutsch', es: 'Español', '': 'English (no hints)' };
+    // Each theme defines the border, surface, active background and text in light and dark modes.
+    const palettes = {
+        mint:   ['#c2dcd6 #edf8f5 #09675d #253c42', '#456864 #283e3e #146c62 #e3f4f2'],
+        blue:   ['#b7cced #eaf2ff #1c5aaa #1d4576', '#486285 #293854 #245da7 #daeaff'],
+        purple: ['#d7c5f4 #f4efff #7040af #52337b', '#745397 #412e5c #7946b6 #efe1ff'],
+        pink:   ['#efbad4 #fff0f7 #aa2e68 #782049', '#914c70 #562b42 #ab356f #ffdeef'],
+        red:    ['#f5bdb9 #fff0ef #b32b29 #822525', '#914a47 #572d2b #b83230 #ffe2df'],
+        orange: ['#f4c49b #fff1e4 #a74106 #803509', '#915538 #562f1c #a9470b #ffe4d1'],
+        amber:  ['#eace80 #fff7d5 #875c00 #684700', '#836a32 #493b18 #906000 #fff0bd'],
+        green:  ['#b5dab4 #edf9e9 #277034 #28552b', '#4b744b #263f28 #2e713a #dbf6d8'],
+        sky:    ['#abdaee #e7f8ff #036993 #174e69', '#407590 #1b4054 #086c9b #d1f3ff'],
+        gray:   ['#cdd1d7 #f1f3f5 #515c69 #39414c', '#636c78 #353b43 #596575 #edf0f5'],
+    };
+    const colorNames = {
+        'zh-TW': ['薄荷色','藍色','紫色','粉紅色','紅色','橘色','琥珀色','綠色','天藍色','灰色'],
+        en: ['Mint','Blue','Purple','Pink','Red','Orange','Amber','Green','Sky Blue','Gray'],
+        ru: ['Мятный','Синий','Фиолетовый','Розовый','Красный','Оранжевый','Янтарный','Зелёный','Голубой','Серый'],
+        fr: ['Menthe','Bleu','Violet','Rose','Rouge','Orange','Ambre','Vert','Bleu ciel','Gris'],
+        de: ['Mint','Blau','Violett','Rosa','Rot','Orange','Bernstein','Grün','Himmelblau','Grau'],
+        es: ['Menta','Azul','Morado','Rosa','Rojo','Naranja','Ámbar','Verde','Azul cielo','Gris'],
+    };
     // Each row follows the same key order. Date units are localized separately by Intl.
-    const keys = 'settings language sites compact mint file reset save cancel past any type site all bw color clear more warning invalid'.split(' ');
+    const keys = 'settings language sites compact buttonColor file reset save cancel past any type site all bw color clear more warning invalid'.split(' ');
     const messages = {
-        'zh-TW': ['設定','介面語言','網站清單（每行一個）','精簡時間選項','薄荷色按鈕','顯示檔案類型／黑白按鈕','還原預設值','儲存','取消','過去','不限時間','搜尋檔案類型','限定網站','所有網站','只顯示黑白圖片','不限圖片顏色','不限檔案類型','更多格式','無法儲存設定，本頁仍可使用。','請每行輸入一個網站，網址中不可包含空白。'],
-        en: ['Settings','Language','Sites (one per line)','Shorter time menus','Mint buttons','Show file type / B&W','Restore defaults','Save','Cancel','Past','Any time','File type','Search site','All sites','Black and white images','Any color','All file types','More formats','Cannot save settings. Changes apply to this page only.','Enter one site per line without spaces.'],
-        ru: ['Настройки','Язык','Сайты (по одному в строке)','Короткие списки времени','Мятные кнопки','Тип файла / Ч/Б','Сбросить','Сохранить','Отмена','За последние','За всё время','Тип файла','Поиск по сайту','Все сайты','Чёрно-белые','Любой цвет','Все типы файлов','Ещё форматы','Настройки действуют только на этой странице.','По одному сайту в строке без пробелов.'],
-        fr: ['Paramètres','Langue','Sites (un par ligne)','Listes de temps courtes','Boutons menthe','Type de fichier / N&B','Réinitialiser','Enregistrer','Annuler','Derniers','Toutes les dates','Type de fichier','Rechercher sur','Tous les sites','Noir et blanc','Toutes les couleurs','Tous les formats','Autres formats','Réglages limités à cette page.','Un site par ligne, sans espaces.'],
-        de: ['Einstellungen','Sprache','Websites (eine pro Zeile)','Kürzere Zeitlisten','Mintfarbene Tasten','Dateityp / S&W anzeigen','Zurücksetzen','Speichern','Abbrechen','Letzte','Beliebige Zeit','Dateityp','Website durchsuchen','Alle Websites','Schwarz-Weiß','Alle Farben','Alle Dateitypen','Weitere Formate','Einstellungen gelten nur auf dieser Seite.','Eine Website pro Zeile ohne Leerzeichen.'],
-        es: ['Ajustes','Idioma','Sitios (uno por línea)','Listas de tiempo cortas','Botones menta','Mostrar tipo de archivo / B&N','Restablecer','Guardar','Cancelar','Últimos','Cualquier fecha','Tipo de archivo','Buscar en','Todos los sitios','Blanco y negro','Cualquier color','Todos los tipos','Más formatos','Ajustes válidos solo en esta página.','Un sitio por línea, sin espacios.'],
+        'zh-TW': ['設定','介面語言','網站清單（每行一個）','精簡時間選項','按鈕顏色','顯示檔案類型／黑白按鈕','還原預設值','儲存','取消','過去','不限時間','搜尋檔案類型','限定網站','所有網站','只顯示黑白圖片','不限圖片顏色','不限檔案類型','更多格式','無法儲存設定，本頁仍可使用。','請每行輸入一個網站，網址中不可包含空白。'],
+        en: ['Settings','Language','Sites (one per line)','Shorter time menus','Button color','Show file type / B&W','Restore defaults','Save','Cancel','Past','Any time','File type','Search site','All sites','Black and white images','Any color','All file types','More formats','Cannot save settings. Changes apply to this page only.','Enter one site per line without spaces.'],
+        ru: ['Настройки','Язык','Сайты (по одному в строке)','Короткие списки времени','Цвет кнопок','Тип файла / Ч/Б','Сбросить','Сохранить','Отмена','За последние','За всё время','Тип файла','Поиск по сайту','Все сайты','Чёрно-белые','Любой цвет','Все типы файлов','Ещё форматы','Настройки действуют только на этой странице.','По одному сайту в строке без пробелов.'],
+        fr: ['Paramètres','Langue','Sites (un par ligne)','Listes de temps courtes','Couleur des boutons','Type de fichier / N&B','Réinitialiser','Enregistrer','Annuler','Derniers','Toutes les dates','Type de fichier','Rechercher sur','Tous les sites','Noir et blanc','Toutes les couleurs','Tous les formats','Autres formats','Réglages limités à cette page.','Un site par ligne, sans espaces.'],
+        de: ['Einstellungen','Sprache','Websites (eine pro Zeile)','Kürzere Zeitlisten','Schaltflächenfarbe','Dateityp / S&W anzeigen','Zurücksetzen','Speichern','Abbrechen','Letzte','Beliebige Zeit','Dateityp','Website durchsuchen','Alle Websites','Schwarz-Weiß','Alle Farben','Alle Dateitypen','Weitere Formate','Einstellungen gelten nur auf dieser Seite.','Eine Website pro Zeile ohne Leerzeichen.'],
+        es: ['Ajustes','Idioma','Sitios (uno por línea)','Listas de tiempo cortas','Color de los botones','Mostrar tipo de archivo / B&N','Restablecer','Guardar','Cancelar','Últimos','Cualquier fecha','Tipo de archivo','Buscar en','Todos los sitios','Blanco y negro','Cualquier color','Todos los tipos','Más formatos','Ajustes válidos solo en esta página.','Un sitio por línea, sin espacios.'],
     };
     function readSettings() {
         const s = defaults();
@@ -53,7 +74,12 @@
             if (!raw || typeof raw !== 'object') return s;
             if (Object.hasOwn(languages, raw.lang)) s.lang = raw.lang;
             if (Array.isArray(raw.sites)) s.sites = raw.sites.filter(v => typeof v === 'string' && v && !/\s/.test(v));
-            for (const key of ['lastHoursLess', 'whiteMintOval', 'showFile']) {
+            if (typeof raw.buttonColor === 'string' && Object.hasOwn(palettes, raw.buttonColor)) {
+                s.buttonColor = raw.buttonColor;
+            } else if (raw.whiteMintOval === false) {
+                s.buttonColor = 'blue';
+            }
+            for (const key of ['lastHoursLess', 'showFile']) {
                 if (typeof raw[key] === 'boolean') s[key] = raw[key];
             }
             s.dwmyh = limits.map((max, i) => {
@@ -138,14 +164,22 @@
         parent.append(el);
         return el;
     }
+    function paletteRules(name, shades) {
+        return shades.map((colors, i) => {
+            const [line, tone, on, fg] = colors.split(' ');
+            const mode = i ? '[data-dark]' : '';
+            return `:host(${mode}[data-color="${name}"]) { --line:${line}; --tone:${tone}; --on:${on}; --fg:${fg}; }
+                ${i ? ':host([data-dark]) ' : ''}.swatch[data-color="${name}"] { background:${on}; }`;
+        }).join('\n');
+    }
     make('style', root, `
         :host { all:initial; display:block; box-sizing:border-box; width:100%; min-width:0;
-            --fg:#253c42; --muted:#506468; --bg:#fff; --line:#c2dcd6; --tone:#edf8f5; --on:#09675d;
+            --muted:#506468; --bg:#fff;
             color-scheme:light; color:var(--fg); font:13px/1.45 system-ui,sans-serif; }
-        :host([data-dark]) { color-scheme:dark; --fg:#e3f4f2; --muted:#c3d1d0; --bg:#25282d;
-            --line:#456864; --tone:#283e3e; --on:#146c62; }
-        :host([data-blue]) { --line:#b7cced; --tone:#eaf2ff; --on:#1c5aaa; --fg:#1d4576; }
-        :host([data-blue][data-dark]) { --line:#486285; --tone:#293854; --on:#245da7; --fg:#daeaff; }
+        :host([data-dark]) { color-scheme:dark; --muted:#c3d1d0; --bg:#25282d; }
+        ${Object.entries(palettes).map(([name, shades]) => paletteRules(name, shades)).join('\n')}
+        .swatch { flex:0 0 16px; height:16px; border-radius:50%; margin-inline-start:auto; }
+        .swatch + select { margin-inline-start:0; min-width:0; }
         * { box-sizing:border-box; }
         .bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
             gap:5px; padding:4px 6px 6px; }
@@ -268,14 +302,25 @@
         const lang = make('select', make('label', dialog, t.language));
         for (const [value, name] of Object.entries(languages)) make('option', lang, name).value = value;
         lang.value = settings.lang;
-        const fields = {};
-        for (const [key, label] of [['lastHoursLess',t.compact],['whiteMintOval',t.mint],['showFile',t.file]]) {
+        function checkbox(label, checked) {
             const wrapper = make('label', dialog);
-            const box = fields[key] = make('input', wrapper);
+            const box = make('input', wrapper);
             box.type = 'checkbox';
-            box.checked = settings[key];
+            box.checked = checked;
             wrapper.append(label);
+            return box;
         }
+        const compact = checkbox(t.compact, settings.lastHoursLess);
+        const colorLabel = make('label', dialog, t.buttonColor);
+        const swatch = make('span', colorLabel, null, 'swatch');
+        const color = make('select', colorLabel);
+        Object.keys(palettes).forEach((name, i) => {
+            make('option', color, colorNames[locale][i]).value = name;
+        });
+        color.value = settings.buttonColor;
+        swatch.dataset.color = color.value;
+        color.addEventListener('change', () => { swatch.dataset.color = color.value; });
+        const showFile = checkbox(t.file, settings.showFile);
         const sites = make('textarea', make('label',dialog,t.sites));
         sites.parentElement.style.display = 'block';
         sites.rows = 7;
@@ -303,7 +348,9 @@
             }
             settings.sites = [...new Set(values)];
             settings.lang = lang.value;
-            for (const [k, field] of Object.entries(fields)) settings[k] = field.checked;
+            settings.lastHoursLess = compact.checked;
+            settings.buttonColor = color.value;
+            settings.showFile = showFile.checked;
             finish(false);
         }, 'primary');
         dialog.showModal();
@@ -333,7 +380,7 @@
         if (!Object.hasOwn(messages, locale)) locale = 'en';
         t = Object.fromEntries(keys.map((key,i) => [key, messages[locale][i]]));
         host.lang = locale;
-        host.toggleAttribute('data-blue', !settings.whiteMintOval);
+        host.dataset.color = settings.buttonColor;
         const url = new URL(location.href);
         const images = isImages(url);
         const list = filters(url.searchParams);

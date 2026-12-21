@@ -2,7 +2,7 @@
 
 [English](README.md) | **繁體中文**
 
-![版本 50.2026.12.18](https://img.shields.io/badge/version-50.2026.12.18-09675d)
+![版本 51.2026.12.21](https://img.shields.io/badge/version-51.2026.12.21-09675d)
 ![Tampermonkey](https://img.shields.io/badge/userscript-Tampermonkey-333333)
 ![Chrome 與 Firefox](https://img.shields.io/badge/browsers-Chrome%20%7C%20Firefox-2864b4)
 
@@ -58,7 +58,7 @@
 | **介面語言** | 選擇 **Auto** 可跟隨網頁語言。也可選擇英文、繁體中文、俄文、法文、德文、西班牙文，或不顯示提示的英文介面。 |
 | **網站清單（每行一個）** | 每行輸入一個網站。預設為 `reddit.com`、`x.com` 和 `github.com`。清空清單即可隱藏 **Site** 按鈕。 |
 | **精簡時間選項** | 關閉後即可選用上表範圍內的所有數值。 |
-| **薄荷色按鈕** | 關閉後改用藍色按鈕。 |
+| **按鈕顏色** | 可選擇薄荷色（預設）、藍色、紫色、粉紅色、紅色、橘色、琥珀色、綠色、天藍色或灰色。選單旁的色塊會預覽所選顏色，按「**儲存**」後套用。 |
 | **顯示檔案類型／黑白按鈕** | 顯示或隱藏一般搜尋的 **PDF** 按鈕與圖片搜尋的 **B/W** 按鈕。 |
 
 ## 相容性

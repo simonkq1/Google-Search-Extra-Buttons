@@ -2,7 +2,7 @@
 
 **English** | [繁體中文](README.zh-TW.md)
 
-![Version 50.2026.12.18](https://img.shields.io/badge/version-50.2026.12.18-09675d)
+![Version 51.2026.12.21](https://img.shields.io/badge/version-51.2026.12.21-09675d)
 ![Tampermonkey](https://img.shields.io/badge/userscript-Tampermonkey-333333)
 ![Chrome and Firefox](https://img.shields.io/badge/browsers-Chrome%20%7C%20Firefox-2864b4)
 
@@ -58,7 +58,7 @@ Click the sliders icon at the end of the toolbar. Choose **Save** to apply chang
 | **Language** | **Auto** follows the page language. Choose English, Traditional Chinese, Russian, French, German, Spanish, or English without hints. |
 | **Sites** | Enter one site per line. The defaults are `reddit.com`, `x.com`, and `github.com`. Clear the list to hide **Site**. |
 | **Shorter time menus** | Turn this off to show every interval in the table above. |
-| **Mint buttons** | Turn this off to use blue buttons. |
+| **Button color** | Choose Mint (default), Blue, Purple, Pink, Red, Orange, Amber, Green, Sky Blue, or Gray. The swatch previews the selection. Choose **Save** to apply it. |
 | **Show file type / B&W** | Show or hide the file type and image color shortcut. |
 
 ## Compatibility
